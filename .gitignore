@@ -1,0 +1,13 @@
+# Private key & packaged extensions — NEVER commit
+*.pem
+*.crx
+
+# IDE / OS junk
+.vscode/
+.idea/
+*.log
+Thumbs.db
+.DS_Store
+
+# Dependencies (if added later)
+node_modules/

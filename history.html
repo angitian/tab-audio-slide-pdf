@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meeting History</title>
+  <style>
+    :root {
+      --bg: #171a21;
+      --card: #1f2430;
+      --border: #2c3342;
+      --text: #e6e9ef;
+      --muted: #9aa3b2;
+      --accent: #4f8cff;
+      --danger: #e5484d;
+      --ok: #46a758;
+      --warn: #f5a524;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: 20px; margin: 0; }
+    #storage-info { color: var(--muted); font-size: 13px; }
+    button {
+      font: inherit;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    button.danger:hover { border-color: var(--danger); color: var(--danger); }
+    #refresh { margin-left: auto; }
+    #sessions {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-head { display: flex; align-items: center; gap: 10px; }
+    .card-head input.title {
+      flex: 1;
+      font: inherit;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      padding: 4px 6px;
+      border-radius: 6px;
+      min-width: 0;
+    }
+    .card-head input.title:hover, .card-head input.title:focus {
+      border-color: var(--border);
+      outline: none;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-rec { background: rgba(229, 72, 77, .18); color: var(--danger); }
+    .badge-ok { background: rgba(70, 167, 88, .18); color: var(--ok); }
+    .badge-warn { background: rgba(245, 165, 36, .18); color: var(--warn); }
+    .meta { display: flex; gap: 14px; color: var(--muted); font-size: 13px; flex-wrap: wrap; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .empty { color: var(--muted); text-align: center; padding: 48px 0; }
+    .empty-sm { color: var(--muted); font-size: 12px; padding: 8px 0; }
+    .busy { opacity: .6; pointer-events: none; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 8px;
+      max-height: 320px;
+      overflow-y: auto;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .slide { position: relative; }
+    .slide img {
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .slide-del {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      font-size: 11px;
+      line-height: 1;
+      border-radius: 50%;
+      background: rgba(16, 20, 27, .85);
+      border-color: var(--border);
+    }
+    .slide-del:hover { border-color: var(--danger); color: var(--danger); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📁 เซสชันที่บันทึกไว้</h1>
+    <span id="storage-info"></span>
+    <button id="refresh">⟳ รีเฟรช</button>
+  </header>
+  <main id="sessions"></main>
+
+  <script src="db.js"></script>
+  <script src="lib/jspdf.umd.min.js"></script>
+  <script src="pdf-export.js"></script>
+  <script src="history.js"></script>
+</body>
+</html>

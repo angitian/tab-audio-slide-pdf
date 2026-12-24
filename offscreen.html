@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>UMR Offscreen</title>
+</head>
+<body>
+  <!--
+    Hidden worker document. Only chrome.runtime is available here, so all
+    chrome.* work (downloads etc.) is delegated to background.js via messages.
+    Script order matters: db.js -> jsPDF -> lamejs -> pdf-export.js -> offscreen.js
+    (pcm-worklet.js is loaded via audioContext.audioWorklet.addModule, not here)
+  -->
+  <script src="db.js"></script>
+  <script src="lib/jspdf.umd.min.js"></script>
+  <script src="lib/lame.min.js"></script>
+  <script src="pdf-export.js"></script>
+  <script src="offscreen.js"></script>
+</body>
+</html>
